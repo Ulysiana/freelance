@@ -115,13 +115,19 @@ Creahub Solutions s'engage à informer le Client de tout dépassement prévisibl
   },
   {
     title: "Article 7 — Propriété intellectuelle",
-    content: `7.1 Cession des droits sur les livrables
-Sauf mention contraire dans le devis, Creahub Solutions cède au Client, à titre exclusif et pour le monde entier, l'ensemble des droits patrimoniaux sur les livrables développés spécifiquement pour la mission (code source, maquettes, contenus), après règlement intégral des sommes dues.
+    content: `7.1 Droit d'usage sur les livrables
+Sauf clause contraire prévue au devis, Creahub Solutions concède au Client, à compter du règlement intégral des sommes dues, un droit d'usage non exclusif, pérenne et pour le monde entier sur les éléments développés spécifiquement pour la mission (code source, maquettes, contenus), nécessaire à l'exploitation normale du site ou du produit livré, y compris son hébergement, son exploitation commerciale et sa modification par le Client ou par un tiers de son choix.
 
-7.2 Éléments tiers
+Creahub Solutions conserve la titularité des droits patrimoniaux sur le code source et les éléments qu'elle développe. Une cession complète et exclusive de ces droits ne peut intervenir que si elle est expressément prévue et facturée au devis.
+
+7.2 Briques techniques réutilisables
+Que la mission soit régie par le droit d'usage prévu à l'Article 7.1 ou par une cession complète prévue au devis, les briques techniques génériques, modules, composants, outils internes, architectures ou savoir-faire développés ou utilisés par Creahub Solutions, dès lors qu'ils ne sont pas spécifiques au Client et sont susceptibles d'être réutilisés pour d'autres projets, demeurent en tout état de cause la propriété de Creahub Solutions, qui conserve le droit de les réutiliser, adapter et exploiter librement, y compris pour d'autres clients.
+Le Client bénéficie, sur ces éléments tels qu'intégrés à son livrable, d'un droit d'usage non exclusif et pérenne, nécessaire à l'exploitation normale du livrable.
+
+7.3 Éléments tiers
 Les composants open source, frameworks, thèmes, bibliothèques ou plugins tiers intégrés aux livrables restent soumis à leurs licences respectives. Creahub Solutions informera le Client des licences applicables si ces éléments imposent des contraintes particulières.
 
-7.3 Droit de portfolio
+7.4 Droit de portfolio
 Creahub Solutions se réserve le droit de mentionner le nom du Client et de présenter les livrables réalisés dans son portfolio et ses supports de communication, sauf demande expresse contraire notifiée par écrit.`,
   },
   {
