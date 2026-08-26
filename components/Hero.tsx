@@ -47,7 +47,7 @@ export default function Hero() {
             display: "inline-block",
           }}
         />
-        Développement web · SaaS · Apps desktop &amp; mobile · 75 €/h HT · 100 % remote
+        Développement web · SaaS · Apps desktop &amp; mobile · 75 €/h · 100 % remote
       </motion.div>
 
       {/* Heading */}

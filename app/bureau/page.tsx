@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { FolderKanban, Users, Clock, MessageSquare, AlertCircle, TrendingUp, CheckCircle2, CircleDot, Circle, CheckSquare, ChevronDown, ChevronRight } from 'lucide-react'
+import { FolderKanban, Users, Clock, MessageSquare, AlertCircle, TrendingUp, CheckCircle2, CircleDot, Circle, CheckSquare, ChevronDown, ChevronRight, Plus, UserPlus, Settings, LayoutList } from 'lucide-react'
 import { useIsMobile } from '@/lib/useIsMobile'
 import { formatAmount } from '@/lib/currency'
 
@@ -177,16 +177,24 @@ export default function AdminDashboard() {
       ? 'basé sur TJM'
       : revenueEntries.map(([currency, amount]) => formatAmount(amount, currency, 0)).join(' · ')
 
-  const statCards = [
-    { label: 'Projets actifs',    value: stats.activeProjects,    sub: `${stats.totalProjects} au total`,   icon: FolderKanban, color: '#7dd3fc' },
-    { label: 'Clients',           value: stats.totalClients,      sub: 'comptes clients',                   icon: Users,        color: '#86efac' },
+  const statCards: { label: string; value: string | number; sub: string; icon: React.ElementType; color: string; href?: string }[] = [
+    { label: 'Projets actifs',    value: stats.activeProjects,    sub: `${stats.totalProjects} au total`,   icon: FolderKanban, color: '#7dd3fc', href: '/bureau/projets' },
+    { label: 'Clients',           value: stats.totalClients,      sub: 'comptes clients',                   icon: Users,        color: '#86efac', href: '/bureau/users' },
     { label: 'Temps ce mois',     value: formatSeconds(stats.timeSecondsThisMonth), sub: 'temps pointé',   icon: Clock,        color: '#e8946a' },
     { label: 'CA estimé ce mois', value: revenueValue, sub: revenueSub, icon: TrendingUp, color: '#c084fc' },
   ]
 
+  const shortcuts = [
+    { label: 'Nouveau projet', icon: Plus,       href: '/bureau/projets/nouveau', accent: true },
+    { label: 'Projets',        icon: LayoutList, href: '/bureau/projets' },
+    { label: 'Invitations',    icon: UserPlus,   href: '/bureau/invitations' },
+    { label: 'Utilisateurs',   icon: Users,      href: '/bureau/users' },
+    { label: 'Paramètres',     icon: Settings,   href: '/bureau/parametres' },
+  ]
+
   return (
     <div style={{ maxWidth: 860 }}>
-      <div style={{ display: 'flex', alignItems: isMobile ? 'flex-start' : 'flex-end', flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? 12 : 0, justifyContent: 'space-between', marginBottom: 32 }}>
+      <div style={{ display: 'flex', alignItems: isMobile ? 'flex-start' : 'flex-end', flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? 12 : 0, justifyContent: 'space-between', marginBottom: 20 }}>
         <div>
           <h1 style={{ fontSize: 24, fontWeight: 700, marginBottom: 4 }}>Tableau de bord</h1>
           <p style={{ color: 'rgba(240,235,228,0.4)', fontSize: 13 }}>
@@ -203,18 +211,38 @@ export default function AdminDashboard() {
         </div>
       </div>
 
+      {/* Shortcuts */}
+      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 24 }}>
+        {shortcuts.map(({ label, icon: Icon, href, accent }) => (
+          <Link key={href} href={href} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '7px 14px', borderRadius: 999, textDecoration: 'none', background: accent ? 'linear-gradient(135deg, #e8946a, #c27b5b)' : 'rgba(255,255,255,0.05)', border: accent ? 'none' : '1px solid rgba(255,255,255,0.08)', color: accent ? '#fff' : 'rgba(240,235,228,0.6)', fontSize: 12, fontWeight: accent ? 700 : 500, transition: 'opacity 0.15s' }}
+            onMouseEnter={e => (e.currentTarget as HTMLElement).style.opacity = '0.8'}
+            onMouseLeave={e => (e.currentTarget as HTMLElement).style.opacity = '1'}>
+            <Icon size={13} strokeWidth={1.8} />
+            {label}
+          </Link>
+        ))}
+      </div>
+
       {/* Stat cards — always visible */}
       <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)', gap: 12, marginBottom: 28 }}>
-        {statCards.map(({ label, value, sub, icon: Icon, color }) => (
-          <div key={label} style={{ border: '1px solid rgba(255,255,255,0.06)', borderRadius: 14, padding: '18px 20px', background: 'rgba(255,255,255,0.02)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 }}>
-              <div style={{ fontSize: 11, color: 'rgba(240,235,228,0.4)', textTransform: 'uppercase', letterSpacing: '0.06em', lineHeight: 1.3 }}>{label}</div>
-              <Icon size={16} strokeWidth={1.5} style={{ color, opacity: 0.7, flexShrink: 0 }} />
-            </div>
-            <div style={{ fontSize: 26, fontWeight: 700, color, marginBottom: 2 }}>{value}</div>
-            <div style={{ fontSize: 11, color: 'rgba(240,235,228,0.3)' }}>{sub}</div>
-          </div>
-        ))}
+        {statCards.map(({ label, value, sub, icon: Icon, color, href }) => {
+          const inner = (
+            <>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 }}>
+                <div style={{ fontSize: 11, color: 'rgba(240,235,228,0.4)', textTransform: 'uppercase', letterSpacing: '0.06em', lineHeight: 1.3 }}>{label}</div>
+                <Icon size={16} strokeWidth={1.5} style={{ color, opacity: 0.7, flexShrink: 0 }} />
+              </div>
+              <div style={{ fontSize: 26, fontWeight: 700, color, marginBottom: 2 }}>{value}</div>
+              <div style={{ fontSize: 11, color: 'rgba(240,235,228,0.3)' }}>{sub}</div>
+            </>
+          )
+          const cardStyle: React.CSSProperties = { border: '1px solid rgba(255,255,255,0.06)', borderRadius: 14, padding: '18px 20px', background: 'rgba(255,255,255,0.02)', textDecoration: 'none', display: 'block', transition: 'border-color 0.15s' }
+          return href
+            ? <Link key={label} href={href} style={{ ...cardStyle, borderColor: 'rgba(255,255,255,0.06)' }}
+                onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.14)'}
+                onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.06)'}>{inner}</Link>
+            : <div key={label} style={cardStyle}>{inner}</div>
+        })}
       </div>
 
       {view === 'overview' && (

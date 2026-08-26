@@ -6,7 +6,7 @@ const offers = [
   {
     tag: "Projet sur mesure",
     title: "Projet sur mesure",
-    price: "À partir de 1 500 € · puis 75 €/h HT",
+    price: "À partir de 1 500 € · puis 75 €/h",
     desc: "Du site vitrine au projet complexe. Site simple à partir de 1 500 €, le reste au temps passé selon le périmètre. Je prends en charge votre projet de bout en bout.",
     items: [
       "Site vitrine & landing page — à partir de 1 500 €",
@@ -18,7 +18,7 @@ const offers = [
     cta: "Discuter de votre projet",
     highlight: true,
     example: {
-      title: "Exemple — Site vitrine à 1 500 € HT",
+      title: "Exemple — Site vitrine à 1 500 €",
       intro: "Un site simple, sans techno lourde, livré clé en main :",
       items: [
         "4 à 5 pages (accueil, services, à propos, contact…)",
@@ -28,7 +28,7 @@ const offers = [
         "Nom de domaine, hébergement & mise en ligne",
         "Une session de prise en main pour gérer votre contenu",
       ],
-      footer: "≈ 20 h de travail · à partir de 1 500 € HT",
+      footer: "≈ 20 h de travail · à partir de 1 500 €",
     },
   },
   {

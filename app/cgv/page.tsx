@@ -36,7 +36,7 @@ Le contrat est formé à réception par Creahub Solutions du devis signé (ou de
   {
     title: "Article 3 — Tarifs",
     content: `3.1 Régie horaire
-Le taux horaire de référence est de 75 € HT de l'heure. Ce taux peut être révisé pour les nouvelles missions. Le taux en vigueur au moment de la signature du devis est celui applicable pour toute la durée de la mission concernée.
+Le taux horaire de référence est de 75 € de l'heure. Ce taux peut être révisé pour les nouvelles missions. Le taux en vigueur au moment de la signature du devis est celui applicable pour toute la durée de la mission concernée.
 Le temps est comptabilisé par tranches de 30 minutes. Chaque tranche entamée est due.
 
 3.2 Forfaits
@@ -58,7 +58,7 @@ Creahub Solutions bénéficie de la franchise en base de TVA conformément à l'
   {
     title: "Article 4 — Modalités de paiement",
     content: `4.1 Acompte
-Un acompte de 30 % du montant total HT est exigible à la commande, avant tout démarrage des travaux. Le versement de cet acompte vaut confirmation de commande.
+Un acompte de 30 % du montant total est exigible à la commande, avant tout démarrage des travaux. Le versement de cet acompte vaut confirmation de commande.
 
 4.2 Solde et paiement progressif
 Le solde est facturé selon la durée et la nature du projet, conformément aux échéances précisées dans le devis :
@@ -76,7 +76,7 @@ Le paiement s'effectue par virement bancaire (SEPA) aux coordonnées indiquées 
 
 4.5 Retard de paiement
 Conformément aux articles L. 441-10 et suivants du Code de commerce, tout retard de paiement entraîne de plein droit, dès le lendemain de l'échéance :
-- des pénalités de retard au taux de 3 fois le taux d'intérêt légal en vigueur, appliquées sur le montant HT de la facture impayée ;
+- des pénalités de retard au taux de 3 fois le taux d'intérêt légal en vigueur, appliquées sur le montant de la facture impayée ;
 - une indemnité forfaitaire pour frais de recouvrement de 40 € par facture en souffrance.
 
 Creahub Solutions se réserve le droit de suspendre toute prestation en cours en cas de facture impayée au-delà de l'échéance, après mise en demeure restée sans effet sous 8 jours.
@@ -140,7 +140,7 @@ Creahub Solutions peut résilier la mission en cas de manquement grave du Client
   },
   {
     title: "Article 10 — Limitation de responsabilité",
-    content: `La responsabilité de Creahub Solutions est limitée au montant HT effectivement facturé et réglé par le Client au titre de la prestation concernée.
+    content: `La responsabilité de Creahub Solutions est limitée au montant effectivement facturé et réglé par le Client au titre de la prestation concernée.
 
 Creahub Solutions ne saurait être tenue responsable des dommages indirects (perte de chiffre d'affaires, perte de données, manque à gagner, préjudice d'image) subis par le Client.
 
@@ -167,7 +167,23 @@ Les données collectées (nom, prénom, adresse e-mail, coordonnées professionn
 Le Client dispose d'un droit d'accès, de rectification, d'effacement et de portabilité de ses données en contactant : contact@creahub-solutions.fr`,
   },
   {
-    title: "Article 14 — Dispositions diverses",
+    title: "Article 14 — Travaux et prestations réalisés à titre gracieux",
+    content: `Creahub Solutions peut être amenée à réaliser ou à fournir gratuitement certains travaux, développements, fonctionnalités, modifications, conseils, services ou prestations, notamment à titre commercial, promotionnel, de démonstration, de test ou de geste gracieux.
+
+Sauf engagement écrit contraire, la réalisation gratuite d'un travail ou d'une prestation ne crée aucune obligation de poursuivre celui-ci, ni d'en assurer la maintenance, le support, les mises à jour, les corrections, les évolutions ou le développement de fonctionnalités supplémentaires.
+
+Creahub Solutions demeure libre de mettre fin à tout moment à ses interventions réalisées à titre gracieux. Toute demande ultérieure de modification, maintenance, assistance, correction, évolution ou développement complémentaire pourra faire l'objet d'un devis et d'une facturation distincte.
+
+Les éléments fournis gratuitement sont mis à disposition en l'état et ne bénéficient, sauf engagement écrit contraire, d'aucune garantie contractuelle particulière de disponibilité, de continuité, de performance, de compatibilité ou d'adéquation à un besoin spécifique.
+
+Dans les limites autorisées par la loi, leur mise à disposition gratuite ne peut donner lieu à une demande d'indemnisation ou de réparation du seul fait d'un dysfonctionnement, d'une interruption, d'une erreur, d'une incompatibilité ou de leur inadéquation aux besoins ou aux attentes du bénéficiaire.
+
+Le bénéficiaire demeure responsable de l'utilisation des éléments ainsi fournis et de la réalisation des sauvegardes, vérifications et mesures de précaution nécessaires à leur utilisation.
+
+Les présentes dispositions s'appliquent sans préjudice des garanties et responsabilités qui ne peuvent légalement être exclues ou limitées.`,
+  },
+  {
+    title: "Article 15 — Dispositions diverses",
     content: `Si l'une des clauses des présentes CGV était déclarée nulle ou inapplicable, les autres clauses resteraient en vigueur.
 
 Le fait pour Creahub Solutions de ne pas se prévaloir d'une stipulation des présentes CGV ne saurait être interprété comme une renonciation à s'en prévaloir ultérieurement.

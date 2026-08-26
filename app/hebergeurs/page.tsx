@@ -204,7 +204,7 @@ export default function Hebergeurs() {
             </h2>
             <p style={{ fontSize: 14, color: "rgba(240,235,228,0.45)", marginBottom: 40 }}>
               Six formules adaptées à votre niveau de besoin, de la vitrine simple au moteur sur-mesure.
-              Hors forfait, les évolutions et prestations à la carte sont facturées 75 €/h HT.
+              Hors forfait, les évolutions et prestations à la carte sont facturées 75 €/h.
             </p>
           </FadeIn>
 

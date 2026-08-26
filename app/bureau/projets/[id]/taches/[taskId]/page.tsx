@@ -236,16 +236,23 @@ export default function TaskDetailPage() {
           {currentUserId && <TaskComments taskId={taskId} currentUserId={currentUserId} currentUserRole={currentUserRole} />}
         </div>
 
-        <div style={{ display: 'flex', gap: 8, paddingTop: 8 }}>
-          <button onClick={handleSave} disabled={saveDisabled} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 18px', borderRadius: 8, border: 'none', background: saved ? 'rgba(134,239,172,0.15)' : 'linear-gradient(135deg, #e8946a, #c27b5b)', color: saved ? '#86efac' : '#fff', fontWeight: 700, cursor: saveDisabled ? 'not-allowed' : 'pointer', opacity: saveDisabled ? 0.55 : 1, fontSize: 13, transition: 'all 0.2s' }}>
-            <Save size={13} strokeWidth={2} />
-            {saved ? 'Enregistré' : saving ? '...' : 'Enregistrer'}
-          </button>
-          <button onClick={handleDelete} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 14px', borderRadius: 8, background: 'none', border: '1px solid rgba(220,50,50,0.25)', color: 'rgba(248,113,113,0.7)', cursor: 'pointer', fontSize: 13, marginLeft: 'auto' }}>
-            <Trash2 size={13} strokeWidth={1.8} />
-            Supprimer
-          </button>
-        </div>
+        {/* Espace pour ne pas que le contenu passe sous le floating bar */}
+        <div style={{ height: 72 }} />
+      </div>
+
+      {/* Floating CTA bar */}
+      <div style={{ position: 'fixed', bottom: 24, left: '50%', transform: 'translateX(-50%)', zIndex: 50, display: 'flex', alignItems: 'center', gap: 8, padding: '10px 12px', background: 'rgba(18,14,10,0.92)', backdropFilter: 'blur(12px)', borderRadius: 14, border: '1px solid rgba(255,255,255,0.1)', boxShadow: '0 8px 32px rgba(0,0,0,0.5)' }}>
+        <button onClick={handleSave} disabled={saveDisabled}
+          style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '9px 20px', borderRadius: 10, border: 'none', background: saved ? 'rgba(134,239,172,0.15)' : 'linear-gradient(135deg, #e8946a, #c27b5b)', color: saved ? '#86efac' : '#fff', fontWeight: 700, cursor: saveDisabled ? 'not-allowed' : 'pointer', opacity: saveDisabled ? 0.5 : 1, fontSize: 13, transition: 'all 0.2s', whiteSpace: 'nowrap' }}>
+          <Save size={13} strokeWidth={2} />
+          {saved ? 'Enregistré ✓' : saving ? '...' : 'Enregistrer'}
+        </button>
+        <div style={{ width: 1, height: 24, background: 'rgba(255,255,255,0.08)' }} />
+        <button onClick={handleDelete}
+          style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '9px 14px', borderRadius: 10, background: 'none', border: '1px solid rgba(248,113,113,0.2)', color: 'rgba(248,113,113,0.65)', cursor: 'pointer', fontSize: 13, whiteSpace: 'nowrap' }}>
+          <Trash2 size={13} strokeWidth={1.8} />
+          Supprimer
+        </button>
       </div>
     </div>
   )
