@@ -37,8 +37,9 @@ La réponse à un message du formulaire vise l'adresse du visiteur (`replyTo`).
 ## Déployer
 
 Depuis un environnement authentifié à Google Cloud, lancer `./deploy.sh`.
-Le build reste exécuté à distance dans Cloud Build. Le script remplace les anciennes
-liaisons SMTP par `RESEND_API_KEY` et configure l'expéditeur. Il préserve les autres
+Le build reste exécuté à distance dans Cloud Build. Le pipeline remplace les anciennes
+liaisons SMTP par `RESEND_API_KEY` et configure l'expéditeur, tout en conservant
+les autres liaisons de secrets et le compte de service existant. Il préserve les autres
 variables d'environnement existantes avec `--update-env-vars`.
 Les anciens secrets SMTP ne sont pas supprimés de Secret Manager : vérifier leurs
 éventuels autres utilisateurs avant toute suppression.
@@ -63,3 +64,5 @@ au niveau de l'adaptateur d'envoi.
 
 Références : https://resend.com/docs/send-with-nextjs et
 https://resend.com/docs/guides/dns/cloudflare.
+
+Déploiement automatique sur `main` : voir `docs/cloud-build-trigger.md`.
