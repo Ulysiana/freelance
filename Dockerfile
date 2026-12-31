@@ -16,6 +16,9 @@ COPY . .
 # Generate Prisma client (dummy DB URL needed for prisma.config.ts at build time)
 RUN DATABASE_URL="postgresql://dummy:dummy@localhost/dummy" npx prisma generate
 
+# Verify email flows without making network calls or sending email
+RUN node --test tests/email.test.cjs
+
 # Build Next.js
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build

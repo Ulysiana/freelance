@@ -34,13 +34,10 @@
   - Icônes à générer depuis le logo Creahub  
   - Tester "Ajouter à l'écran d'accueil" sur mobile et bureau
 
-- [ ] **RESEND_API_KEY** — activer l'envoi email des invitations  
-  Ajouter la clé dans Secret Manager : `echo -n "re_xxx" | gcloud secrets create RESEND_API_KEY --data-file=-` puis `./deploy.sh`.
-
-- [ ] **SMTP invitation emails (alternative Resend)**  
-  Remplacer Resend par Nodemailer si SMTP O2Switch préféré.  
-  Besoin : host SMTP, port, adresse expéditeur, mot de passe.  
-  Fichier concerné : `app/api/admin/invitations/route.ts`.
+- [ ] **Activer Resend pour les e-mails du site**
+  Valider le domaine d'envoi, ajouter `RESEND_API_KEY` dans Secret Manager et autoriser le compte de service Cloud Run à le lire, puis lancer `./deploy.sh`.
+  Le formulaire, les invitations et les réinitialisations utilisent désormais l'API Resend.
+  Voir `docs/email-resend.md` pour la bascule et les tests de réception.
 
 ---
 

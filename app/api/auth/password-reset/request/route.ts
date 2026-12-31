@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import nodemailer from 'nodemailer'
+import { sendEmail } from '@/lib/email'
 import { prisma } from '@/lib/db/prisma'
 import { createPasswordResetToken, PASSWORD_RESET_TOKEN_MAX_AGE_MS } from '@/lib/password-reset'
 import { rateLimit } from '@/lib/security'
@@ -9,24 +9,6 @@ export const dynamic = 'force-dynamic'
 const GENERIC_RESPONSE = {
   ok: true,
   message: 'Si un compte existe avec cet email, un lien de réinitialisation vient d’être envoyé.',
-}
-
-function createTransport() {
-  const host = process.env.SMTP_HOST || 'mail.difyzi.com'
-  const port = Number(process.env.SMTP_PORT || '587')
-  const user = process.env.SMTP_USER
-  const pass = process.env.SMTP_PASS
-
-  if (!user || !pass) {
-    throw new Error('Missing SMTP credentials')
-  }
-
-  return nodemailer.createTransport({
-    host,
-    port,
-    secure: port === 465,
-    auth: { user, pass },
-  })
 }
 
 export async function POST(request: NextRequest) {
@@ -57,12 +39,9 @@ export async function POST(request: NextRequest) {
 
     const token = createPasswordResetToken(user.id, user.passwordHash)
     const resetUrl = new URL(`/mot-de-passe-oublie/${token}`, request.nextUrl.origin).toString()
-    const transport = createTransport()
-    const from = process.env.SMTP_FROM || process.env.SMTP_USER || 'contact@creahub-solutions.fr'
     const hours = Math.round(PASSWORD_RESET_TOKEN_MAX_AGE_MS / 3_600_000)
 
-    await transport.sendMail({
-      from,
+    await sendEmail({
       to: user.email,
       subject: 'Réinitialisation de votre mot de passe Creahub Solutions',
       text: [

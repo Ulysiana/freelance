@@ -1,28 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
-import nodemailer from 'nodemailer'
+import { sendEmail } from '@/lib/email'
 import { rateLimit } from '@/lib/security'
 
 export const dynamic = 'force-dynamic'
 
 const CONTACT_TO = process.env.CONTACT_EMAIL || 'contact@creahub-solutions.fr'
-
-function createTransport() {
-  const host = process.env.SMTP_HOST || 'mail.difyzi.com'
-  const port = Number(process.env.SMTP_PORT || '587')
-  const user = process.env.SMTP_USER
-  const pass = process.env.SMTP_PASS
-
-  if (!user || !pass) {
-    throw new Error('Missing SMTP credentials')
-  }
-
-  return nodemailer.createTransport({
-    host,
-    port,
-    secure: port === 465,
-    auth: { user, pass },
-  })
-}
 
 function sanitize(value: string) {
   return value.replace(/[<>&]/g, '').trim()
@@ -53,11 +35,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Email invalide.' }, { status: 400 })
     }
 
-    const transport = createTransport()
-    const from = process.env.SMTP_FROM || process.env.SMTP_USER || CONTACT_TO
-
-    await transport.sendMail({
-      from,
+    await sendEmail({
       to: CONTACT_TO,
       replyTo: email,
       subject: `[Site] Nouveau message de ${name}`,
