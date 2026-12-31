@@ -3,7 +3,7 @@ import { cookies } from 'next/headers'
 import { validateSession } from '@/lib/db/users'
 import { prisma } from '@/lib/db/prisma'
 import { randomBytes } from 'crypto'
-import nodemailer from 'nodemailer'
+import { sendEmail, requireEmailConfiguration } from '@/lib/email'
 
 export const dynamic = 'force-dynamic'
 const COOKIE = 'session_token'
@@ -14,18 +14,6 @@ async function requireAdmin() {
   const user = await validateSession(token)
   if (!user || user.role !== 'ADMIN') return null
   return user
-}
-
-function createTransport() {
-  return nodemailer.createTransport({
-    host: process.env.SMTP_HOST || 'mail.difyzi.com',
-    port: parseInt(process.env.SMTP_PORT || '587'),
-    secure: false,
-    auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS,
-    },
-  })
 }
 
 export async function GET() {
@@ -42,8 +30,17 @@ export async function POST(req: NextRequest) {
   const user = await requireAdmin()
   if (!user) return NextResponse.json({ error: 'Interdit' }, { status: 403 })
 
-  const { role, email, sendEmail } = await req.json()
+  const { role, email, sendEmail: shouldSendEmail } = await req.json()
   if (!role) return NextResponse.json({ error: 'Rôle requis' }, { status: 400 })
+
+  if (shouldSendEmail && email) {
+    try {
+      requireEmailConfiguration()
+    } catch (error) {
+      console.error('Invitation email configuration error:', error)
+      return NextResponse.json({ error: 'Envoi des invitations non configuré.' }, { status: 503 })
+    }
+  }
 
   const token = randomBytes(24).toString('base64url')
   const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
@@ -54,11 +51,9 @@ export async function POST(req: NextRequest) {
 
   const link = `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/rejoindre/${token}`
 
-  if (sendEmail && email && process.env.SMTP_USER && process.env.SMTP_PASS) {
+  if (shouldSendEmail && email) {
     const roleLabel: Record<string, string> = { CLIENT: 'client', ADMIN: 'administrateur', COLLABORATEUR: 'collaborateur' }
-    const transport = createTransport()
-    await transport.sendMail({
-      from: `Creahub Solutions <${process.env.SMTP_FROM || process.env.SMTP_USER}>`,
+    await sendEmail({
       to: email,
       subject: 'Votre invitation Creahub Solutions',
       html: `
